@@ -5,7 +5,7 @@
                     xmlns:ctrl="clr-namespace:Playnite.FullscreenApp.Controls;assembly=Playnite.FullscreenApp"
                     mc:Ignorable="d">
 
-    <!-- Définition du style pour les éléments de la liste de jeux -->
+    <!-- Game list item style -->
     <Style x:Key="ListGameItemTemplate" TargetType="{x:Type GameListItem}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Focusable" Value="False" />
@@ -60,15 +60,15 @@
                             FontSize="{DynamicResource FontSizeSmall}"
                             Style="{DynamicResource ButtonTextBlockBoldStyle}" />
 
-                        <!-- Masque pour l'opacité de l'image -->
+                        <!-- Image opacity mask -->
                         <Grid.OpacityMask>
                             <VisualBrush Visual="{Binding ElementName=Mask}"
                                 RenderOptions.BitmapScalingMode="Fant" Stretch="Fill" />
                         </Grid.OpacityMask>
                     </Grid>
-                    <!-- Déclenchement des changements visuels en fonction des états -->
+                    <!-- Trigger visual changes based on state -->
                     <ControlTemplate.Triggers>
-                        <!-- Assombrissement de la grille pour les jeux non installés -->
+                        <!-- Dim the grid for games that are not installed -->
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsInstalled}" Value="False" />
@@ -78,7 +78,7 @@
                             </MultiDataTrigger.Conditions>
                             <Setter Property="Visibility" Value="Visible" TargetName="BorderDarken" />
                         </MultiDataTrigger>
-                        <!-- Affichage de l'indicateur de jeu en cours de lecture -->
+                        <!-- Show the running game indicator -->
                         <DataTrigger Binding="{Binding CompletionStatus.Name}" Value="Playing">
                             <Setter Property="Visibility" Value="Visible" TargetName="Playing" />
                         </DataTrigger>
@@ -104,12 +104,12 @@
                             <ControlTemplate TargetType="{x:Type ctrl:GameListItem}">
                                 <StackPanel Orientation="Horizontal" Margin="6"
                                     Background="Transparent">
-                                    <!-- Contenu principal du modèle -->
+                                    <!-- Main template content -->
                                     <Grid x:Name="ImageCover" Width="105" MaxHeight="140" VerticalAlignment="Center">
-                                        <!-- Masque pour l'opacité de l'image -->
+                                        <!-- Image opacity mask -->
                                         <Border x:Name="Mask" Background="#181A1E"
                                             BorderThickness="0" />
-                                        <!-- Image de couverture du jeu -->
+                                        <!-- Game cover image -->
                                         <Image x:Name="PART_ImageCover"
                                             RenderOptions.BitmapScalingMode="Fant"
                                             RenderTransformOrigin="0.5,0.5"
@@ -120,16 +120,16 @@
                                             Width="105"
                                             HorizontalAlignment="Right"
                                             Stretch="UniformToFill" />
-                                        <!-- Indicateur visuel de jeu en cours -->
+                                        <!-- Running game indicator -->
                                         <Canvas x:Name="Playing" Visibility="Collapsed">
                                             <Polygon Points="0,0 50,0 0,50"
                                                 Fill="{DynamicResource GlyphBrush}" Opacity="1" />
                                         </Canvas>
-                                        <!-- Fond sombre pour assombrir l'image -->
+                                        <!-- Dark overlay to dim the image -->
                                         <Border Background="#181A1E" x:Name="BorderDarken"
                                             Visibility="Collapsed" Opacity="0.7" />
 
-                                        <!-- Masque pour l'opacité de l'image -->
+                                        <!-- Image opacity mask -->
                                         <Grid.OpacityMask>
                                             <VisualBrush Visual="{Binding ElementName=Mask}"
                                                 RenderOptions.BitmapScalingMode="Fant"

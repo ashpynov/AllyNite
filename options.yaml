@@ -4,11 +4,6 @@ Variables:
         LocKey: LOCSettingsShowItemsMainMenuHeader
         Type: Header
         TitleStyle: SettingsSectionText
-    GameDetails:
-        Title: Game Details List
-        Type: Boolean
-        Default: true
-        Style: SettingsSectionInternalOption
     FullscreenFilter:
         Title: Fullscreen filter
         Type: Visibility
@@ -32,5 +27,14 @@ Variables:
         Type: Visibility
         Default: Visible
         Style: SettingsSectionOffsetDockPanelStyle
+    CustomisationsItemsHeader:
+        Title: "Theme customisaton"
+        Type: Header
+        TitleStyle: SettingsSectionText
+    GameDetails:
+        Title: Game Details List
+        Type: Boolean
+        Default: true
+        Style: SettingsSectionInternalOption
 
 

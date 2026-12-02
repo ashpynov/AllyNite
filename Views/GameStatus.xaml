@@ -4,7 +4,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     mc:Ignorable="d">
 
-    <!-- Style pour le bouton d'action de statut de jeu -->
+    <!-- Game status action button style -->
     <Style x:Key="ButtonGameBaseStatusAction" TargetType="Button" >
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource TextWhiteBrush}" />
@@ -37,11 +37,11 @@
         </Setter>
     </Style>
 
-    <!-- Style pour l'état de jeu -->
+    <!-- Game status style -->
     <Style TargetType="{x:Type GameStatus}">
         <Setter Property="Template">
             <Setter.Value>
-                <!-- Modèle de contrôle pour l'état de jeu -->
+                <!-- Game status control template -->
                 <ControlTemplate TargetType="{x:Type GameStatus}">
                     <Grid Background="{DynamicResource OverlayMenu}"
                         x:Name="PART_ViewHost"
@@ -50,7 +50,7 @@
                         d:DataContext="{x:Static DesignMainViewModel.DesignSelectedGameIntance}"
                         KeyboardNavigation.DirectionalNavigation="Contained"
                         KeyboardNavigation.TabNavigation="Contained">
-                        <!-- Marges ajoutées -->
+                        <!-- Additional margins -->
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
 
@@ -60,7 +60,7 @@
 
                         </Grid.ColumnDefinitions>
 
-                        <!-- Arrière-plan de l'image -->
+                        <!-- Image background -->
                         <Border RenderOptions.BitmapScalingMode="Fant" Panel.ZIndex="-44">
                             <Border.Background>
                                 <ImageBrush
@@ -70,7 +70,7 @@
                             </Border.Background>
                         </Border>
 
-                        <!-- Image du jeu -->
+                        <!-- Game image -->
                         <Image
                             Source="{Binding Game.BackgroundImage, Converter={StaticResource ImageStringToImageConverterCached}}"
                             RenderOptions.BitmapScalingMode="Fant" Panel.ZIndex="-45"
@@ -114,7 +114,7 @@
                             </Image.Style>
                         </Image>
 
-                        <!-- Chemin du logo -->
+                        <!-- Logo path -->
                         <TextBlock Name="LogoPath" Tag="{Api Paths.ConfigurationPath}"
                             Visibility="Collapsed">
                             <TextBlock.Style>
@@ -134,7 +134,7 @@
                             </TextBlock.Style>
                         </TextBlock>
 
-                        <!-- Image du logo -->
+                        <!-- Logo image -->
                         <Image Name="LogoImage" Width="800" MaxHeight="600" Stretch="Uniform"
                             RenderOptions.BitmapScalingMode="Fant"
                             VerticalAlignment="Center" HorizontalAlignment="Center"
@@ -173,7 +173,7 @@
                             </Image.Style>
                         </Image>
 
-                        <!-- Texte de statut -->
+                        <!-- Status text -->
                         <TextBlock Name="PART_TextStatus" TextWrapping="Wrap" FontSize="52"
                             Style="{StaticResource TextBlockBoldBaseStyle}" TextAlignment="Center"
                             HorizontalAlignment="Center" Margin="0,690,0,20">
@@ -183,7 +183,7 @@
                             </TextBlock.Effect>
                         </TextBlock>
 
-                        <!-- Boutons d'action -->
+                        <!-- Action buttons -->
                         <StackPanel x:Name="PART_PanelActionButtons" Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Top"

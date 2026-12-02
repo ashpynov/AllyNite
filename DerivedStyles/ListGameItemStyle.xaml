@@ -109,7 +109,7 @@
                         </Grid>
                     </Grid>
 
-                    <!-- Déclenchement des changements visuels en fonction des états -->
+                    <!-- Trigger visual changes based on state -->
                     <ControlTemplate.Triggers>
 
                         <!-- Focus -->
@@ -137,7 +137,7 @@
                             <Setter Property="Visibility" Value="Collapsed" TargetName="FlashCover" />
                             <Setter Property="Opacity" Value="0.9" TargetName="InstallFont" />
                         </Trigger>
-                        <!-- Affichage de l'icône d'installation -->
+                        <!-- Show the installation icon -->
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding IsInstalled}" Value="False" />

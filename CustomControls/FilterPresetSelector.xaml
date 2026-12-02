@@ -1,22 +1,22 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Définition du style pour les éléments de sélection rapide des filtres -->
+	<!-- Quick filter selection item style -->
 	<Style x:Key="ItemFilterQuickPreset" TargetType="CheckBoxEx">
-		<!-- Définition des propriétés par défaut -->
+		<!-- Default property values -->
 		<Setter Property="Background" Value="Transparent" />
 		<Setter Property="FocusVisualStyle" Value="{x:Null}" />
 		<Setter Property="SnapsToDevicePixels" Value="True" />
 		<Setter Property="Foreground" Value="Transparent" />
 		<Setter Property="VerticalAlignment" Value="Center" />
 		<Setter Property="HorizontalAlignment" Value="Center" />
-		<!-- Définition du modèle de contrôle -->
+		<!-- Control template definition -->
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="CheckBoxEx">
-					<!-- Contenu principal du modèle -->
+					<!-- Main template content -->
 					<Grid x:Name="GridBox">
-						<!-- Style du conteneur principal -->
+						<!-- Main container style -->
 						<Grid.Style>
 							<Style TargetType="Grid">
 								<Setter Property="Margin" Value="10" />
@@ -25,15 +25,15 @@
 								</Style.Triggers>
 							</Style>
 						</Grid.Style>
-						<!-- Bordure principale -->
+						<!-- Main border -->
 						<Border x:Name="MainBorder" Margin="0" BorderThickness="3"
                                 Style="{DynamicResource SolidBorderLightStyle}" Tag="False"  Visibility="Collapsed" >
 						</Border>
-						<!-- Bordure clignotante pour le menu -->
+						<!-- Flashing menu border -->
 						<Border x:Name="FlashMenuBorder" Margin="5" Background="{DynamicResource ControlBackgroundBrush}" Opacity="0.4"
                                 Visibility="Collapsed">
 						</Border>
-						<!-- Icône de filtre -->
+						<!-- Filter icon -->
 						<Image x:Name="Filter" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5"
                                Source="{ThemeFileBinding Name, PathFormat='Icons/Filter/{0}.png'}" Stretch="Uniform"
                                HorizontalAlignment="Center" VerticalAlignment="Center" >
@@ -41,7 +41,7 @@
 								<Style TargetType="Image">
 									<Setter Property="Margin" Value="10,10,10,10"/>
 									<Style.Triggers>
-										<!-- Déclencheurs de visibilité -->
+										<!-- Visibility triggers -->
 										<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Source}" Value="{x:Null}">
 											<Setter Property="Visibility" Value="Collapsed"/>
 										</DataTrigger>
@@ -55,14 +55,14 @@
 								</Style>
 							</Image.Style>
 						</Image>
-						<!-- Icône de filtre en blanc -->
+						<!-- White filter icon -->
 						<Image x:Name="FilterWhite" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5"
                                Source="{ThemeFileBinding Name, PathFormat='Icons/Filter_White/{0}.png'}" Stretch="Uniform"  >
 							<Image.Style>
 								<Style TargetType="Image" >
 									<Setter Property="Margin" Value="20,10,20,10"/>
 									<Style.Triggers>
-										<!-- Déclencheurs de visibilité -->
+										<!-- Visibility triggers -->
 										<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Source}" Value="{x:Null}">
 											<Setter Property="Visibility" Value="Collapsed"/>
 										</DataTrigger>
@@ -76,7 +76,7 @@
 								</Style>
 							</Image.Style>
 						</Image>
-						<!-- Icône de filtre en forme d'icône -->
+						<!-- Filter icon glyph -->
 						<StackPanel Orientation="Horizontal" >
 							<Image x:Name="FilterIcon" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5"
                                    Source="{ThemeFileBinding Name, PathFormat='Icons/Filter_Icon/{0}.png'}" Stretch="Uniform"  >
@@ -84,7 +84,7 @@
 									<Style TargetType="Image" >
 										<Setter Property="Margin" Value="20,10,0,10"/>
 										<Style.Triggers>
-											<!-- Déclencheurs de visibilité -->
+											<!-- Visibility triggers -->
 											<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Source}" Value="{x:Null}">
 												<Setter Property="Visibility" Value="Collapsed"/>
 											</DataTrigger>
@@ -92,7 +92,7 @@
 									</Style>
 								</Image.Style>
 							</Image>
-							<!-- Texte de l'icône -->
+							<!-- Icon text -->
 							<TextBlock Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                        FontFamily="Lato Bold" Foreground="{DynamicResource TextWhiteBrush}" TextAlignment="Center" x:Name="FilterIconText"  >
 								<TextBlock.Style>
@@ -103,7 +103,7 @@
 										<Setter Property="TextWrapping" Value="WrapWithOverflow"/>
 										<Setter Property="TextTrimming" Value="CharacterEllipsis"/>
 										<Style.Triggers>
-											<!-- Déclencheur de visibilité -->
+											<!-- Visibility trigger -->
 											<MultiDataTrigger>
 												<MultiDataTrigger.Conditions>
 													<Condition Binding="{Binding ElementName=FilterIcon, Path=Visibility}" Value="Visible"/>
@@ -115,7 +115,7 @@
 								</TextBlock.Style>
 							</TextBlock>
 						</StackPanel>
-						<!-- Texte de contenu -->
+						<!-- Content text -->
 						<TextBlock Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                    FontFamily="Lato Bold" Foreground="{DynamicResource TextWhiteBrush}" TextAlignment="Center" x:Name="TextContent"  >
 							<TextBlock.Style>
@@ -126,7 +126,7 @@
 									<Setter Property="TextWrapping" Value="WrapWithOverflow"/>
 									<Setter Property="TextTrimming" Value="CharacterEllipsis"/>
 									<Style.Triggers>
-										<!-- Déclencheurs de visibilité -->
+										<!-- Visibility triggers -->
 										<MultiDataTrigger>
 											<MultiDataTrigger.Conditions>
 												<Condition Binding="{Binding ElementName=FilterWhite, Path=Source}" Value="{x:Null}"/>
@@ -142,7 +142,7 @@
 					</Grid>
 
 					<ControlTemplate.Triggers>
-						<!-- Déclencheur lorsque le contrôle est sélectionné -->
+						<!-- Trigger when the control is selected -->
 						<Trigger Property="IsFocused" Value="True">
 							<Setter Property="Opacity" Value="1" TargetName="GridBox" />
 							<Setter Property="Tag" Value="True" TargetName="MainBorder" />
@@ -153,7 +153,7 @@
 							<Setter Property="Opacity" Value="1" TargetName="FilterIcon" />
 							<Setter Property="Visibility" Value="Visible" TargetName="MainBorder" />
 						</Trigger>
-						<!-- Déclencheur lorsque le contrôle perd le focus -->
+						<!-- Trigger when the control loses focus -->
 						<Trigger Property="IsFocused" Value="False">
 							<Setter Property="Opacity" Value="0.5" TargetName="TextContent" />
 							<Setter Property="Opacity" Value="0.5" TargetName="FilterIconText" />
@@ -161,7 +161,7 @@
 							<Setter Property="Opacity" Value="0.5" TargetName="FilterWhite" />
 							<Setter Property="Opacity" Value="0.5" TargetName="FilterIcon" />
 						</Trigger>
-						<!-- Déclencheur lorsque le contrôle est coché -->
+						<!-- Trigger when the control is checked -->
 						<Trigger Property="IsChecked" Value="True">
 							<Setter Property="Opacity" Value="1" TargetName="GridBox" />
 							<Setter Property="Opacity" Value="1" TargetName="TextContent" />
@@ -170,7 +170,7 @@
 							<Setter Property="Opacity" Value="1" TargetName="FilterWhite" />
 							<Setter Property="Opacity" Value="1" TargetName="FilterIcon" />
 						</Trigger>
-						<!-- Déclencheur lorsque la souris survole le contrôle -->
+						<!-- Trigger when the mouse hovers over the control -->
 						<Trigger Property="IsMouseOver" Value="True">
 							<Setter Property="Opacity" Value="1" TargetName="GridBox" />
 							<Setter Property="Opacity" Value="1" TargetName="TextContent" />
@@ -185,17 +185,17 @@
 		</Setter>
 	</Style>
 
-	<!-- Définition du style pour le sélecteur de préréglages de filtre -->
+	<!-- Filter preset selector style -->
 	<Style TargetType="{x:Type FilterPresetSelector}">
-		<!-- Définition des propriétés par défaut -->
+		<!-- Default property values -->
 		<Setter Property="Focusable" Value="False" />
 		<Setter Property="MaxWidth" Value="{StaticResource DesignWidth}" />
 		<Setter Property="MaxHeight" Value="{StaticResource DesignHeight}" />
-		<!-- Définition du modèle de contrôle -->
+		<!-- Control template definition -->
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type FilterPresetSelector}">
-					<!-- Contenu principal du modèle -->
+					<!-- Main template content -->
 					<ItemsControlEx x:Name="PART_ItemsFilterPresets" Focusable="False"
                                     KeyboardNavigation.DirectionalNavigation="Once" >
 						<ItemsControlEx.Style>
@@ -204,7 +204,7 @@
 							</Style>
 						</ItemsControlEx.Style>
 						<ItemsControl.ItemsPanel>
-							<!-- Panneau pour disposer les éléments en ligne -->
+							<!-- Panel for arranging items in a row -->
 							<ItemsPanelTemplate>
 								<StackPanel >
 									<StackPanel.Style>
@@ -216,7 +216,7 @@
 							</ItemsPanelTemplate>
 						</ItemsControl.ItemsPanel>
 						<ItemsControl.Template>
-							<!-- Modèle pour afficher le contenu dans un ScrollViewer -->
+							<!-- Template for displaying content in a ScrollViewer -->
 							<ControlTemplate>
 								<ScrollViewer Focusable="False"
                                               HorizontalScrollBarVisibility="Disabled"

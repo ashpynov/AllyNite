@@ -115,6 +115,11 @@
                 <Setter Property="Template" Value="{StaticResource PopupChildWindowTemplate}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource ObjectToStringConverter}}"
+                Value="Playnite.FullscreenApp.Windows.AddonsUpdateWindow">
+                <Setter Property="Tag" Value="{DynamicResource OverlayMenu}" />
+                <Setter Property="Template" Value="{StaticResource PopupChildWindowTemplate}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Converter={StaticResource ObjectToStringConverter}}"
                 Value="Playnite.FullscreenApp.Windows.ExtensionCrashWindow">
                 <Setter Property="Tag" Value="{DynamicResource ErrorPopupBackground}" />
                 <Setter Property="Template" Value="{StaticResource PopupChildWindowTemplate}" />

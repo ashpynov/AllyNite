@@ -116,7 +116,7 @@
                             </Border.Background>
                         </Border>
 
-                        <!-- Trophée -->
+                        <!-- Trophy -->
 
                         <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
@@ -169,7 +169,7 @@
                                 </Style>
                             </StackPanel.Style>
 
-                            <!-- Image du trophée -->
+                            <!-- Trophy image -->
 
                             <Border Height="35" Width="35" VerticalAlignment="Center"
                                 HorizontalAlignment="Right" Margin="0,10,10,0" ClipToBounds="True">
@@ -177,7 +177,7 @@
                                     Source="{ThemeFile 'Images/Trophy.png'}" />
                             </Border>
 
-                            <!-- TextBlocks associés à SuccessStory -->
+                            <!-- TextBlocks associated with SuccessStory -->
 
                             <TextBlock
                                 Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}"
@@ -196,7 +196,7 @@
 
                         <Grid x:Name="MainBackgroundBlurGrid" Panel.ZIndex="-52">
                             <Grid.Background>
-                                <!-- Fond -->
+                                <!-- Background -->
                                 <ImageBrush ImageSource="{ThemeFile 'Images/Interface.png'}"
                                     Stretch="UniformToFill" />
                             </Grid.Background>
@@ -362,7 +362,7 @@
                             </Grid>
                         </Border>
 
-                        <!-- Image de Source -->
+                        <!-- Source image -->
 
                         <Border x:Name="SourceIconBorder"
                             Visibility="Visible"
@@ -379,7 +379,7 @@
                                             <MultiDataTrigger.EnterActions>
                                                 <BeginStoryboard>
                                                     <Storyboard>
-                                                        <!-- Animation d'apparition -->
+                                                        <!-- Fade-in animation -->
                                                         <DoubleAnimation
                                                             Storyboard.TargetProperty="Opacity"
                                                             BeginTime="0:0:0" Duration="0:0:0.5"
@@ -390,7 +390,7 @@
                                             <MultiDataTrigger.ExitActions>
                                                 <BeginStoryboard>
                                                     <Storyboard>
-                                                        <!-- Animation de disparition -->
+                                                        <!-- Fade-out animation -->
                                                         <DoubleAnimation
                                                             Storyboard.TargetProperty="Opacity"
                                                             Duration="0:0:0" To="0" />
@@ -784,26 +784,23 @@
                                     ScrollViewer.VerticalScrollBarVisibility="Hidden">
                                     <ScrollViewer.Resources>
                                         <math:MathConverter x:Key="DESCRIPTION_ScrollCondition" />
-                                        <Storyboard x:Key="DESCRIPTION_AutoScroll" RepeatBehavior="Forever">
-                                            <DoubleAnimationUsingKeyFrames
+                                        <!-- Accumulate distance at 30 DIPs/second; the offset binding adds 3-second pauses at both ends. -->
+                                        <Storyboard x:Key="DESCRIPTION_AutoScroll">
+                                            <DoubleAnimation
                                                 Storyboard.TargetName="PART_ScrollHtmlDescription"
                                                 Storyboard.TargetProperty="(FrameworkElement.Tag).(TranslateTransform.X)"
-                                                Duration="0:0:35.25">
-                                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-                                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="0" />
-                                                <LinearDoubleKeyFrame KeyTime="0:0:32.25" Value="1" />
-                                                <LinearDoubleKeyFrame KeyTime="0:0:35.25" Value="1" />
-                                            </DoubleAnimationUsingKeyFrames>
+                                                From="0" To="30" Duration="0:0:1"
+                                                IsCumulative="True" RepeatBehavior="Forever" />
                                         </Storyboard>
                                     </ScrollViewer.Resources>
                                     <pbeh:ScrollViewerBehaviours.VerticalOffset>
-                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="x*y">
+                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="Min(y, Max(0, x % (y + 180) - 90))">
                                             <Binding Path="Tag.X" RelativeSource="{RelativeSource Self}" />
                                             <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource Self}" />
                                         </MultiBinding>
                                     </pbeh:ScrollViewerBehaviours.VerticalOffset>
                                     <ScrollViewer.Tag>
-                                        <!-- X: scroll progress; Y: whether automatic scrolling is active. -->
+                                        <!-- X: accumulated scroll distance; Y: whether automatic scrolling is active. -->
                                         <TranslateTransform>
                                             <TranslateTransform.Y>
                                                 <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}"
@@ -1868,7 +1865,7 @@
                             </MediaElement.Style>
                         </MediaElement>
 
-                        <!-- Cover des jeux -->
+                        <!-- Game covers -->
 
                         <Grid x:Name="CoverContainer" Background="Transparent"
                             FocusVisualStyle="{x:Null}" Panel.ZIndex="-47">
@@ -1961,7 +1958,7 @@
                         </Grid>
                     </Grid>
 
-                    <!-- Visibilité des elements quand trailer joue-->
+                    <!-- Element visibility while the trailer is playing-->
 
                     <ControlTemplate.Triggers>
                         <MultiDataTrigger>

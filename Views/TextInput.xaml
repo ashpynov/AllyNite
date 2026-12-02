@@ -2,7 +2,7 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Style du bouton de texte -->
+    <!-- Text input button style -->
     <Style x:Key="TextInputButton" BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx">
         <Setter Property="Padding" Value="25,15,25,15" />
         <Setter Property="Margin" Value="2" />
@@ -49,25 +49,25 @@
         </Style.Resources>
     </Style>
 
-    <!-- Style de la case à cocher de texte -->
+    <!-- Text input checkbox style -->
     <Style x:Key="TextInputCheckbox" BasedOn="{StaticResource {x:Type CheckBoxEx}}" TargetType="CheckBoxEx">
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <!-- Style de la zone de texte de texte -->
+    <!-- Text input box style -->
     <Style x:Key="TextInputTextbox" BasedOn="{StaticResource {x:Type TextBox}}" TargetType="TextBox">
         <Setter Property="Margin" Value="0,0,0,20" />
         <Setter Property="Height" Value="60" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
-    <!-- Style du conteneur des options de texte -->
+    <!-- Text input options container style -->
     <Style x:Key="TextInputOptionsBorder" TargetType="Border">
         <Setter Property="Background" Value="#90000000" />
         <Setter Property="CornerRadius" Value="0" />
     </Style>
 
-    <!-- Style du conteneur des touches de texte -->
+    <!-- Text input keys container style -->
     <Style x:Key="TextInputKeysBorder" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource StaticBorderBrushAlt}" />
         <Setter Property="Margin" Value="-3" />

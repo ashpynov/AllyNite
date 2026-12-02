@@ -204,7 +204,7 @@
         </Setter>
     </Style>
 
-    <!-- Style pour la liste déroulante de section -->
+    <!-- Section dropdown style -->
     <Style x:Key="SettingsSectionCombobox" TargetType="ComboBoxEx"
         BasedOn="{StaticResource {x:Type ComboBoxEx}}">
         <Setter Property="MinWidth" Value="400" />

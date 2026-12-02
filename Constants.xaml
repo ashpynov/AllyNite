@@ -31,7 +31,7 @@
     <Color x:Key="ControlBackgroundColor">#161616</Color>
 
     <Color x:Key="BorderDark">#26b7ff</Color>
-    <Color x:Key="ControlBorderColor">#292929</Color>                   <!-- Bit Gray Border -->
+    <Color x:Key="ControlBorderColor">#606060</Color>                   <!-- Light gray menu and popup borders -->
 
     <Color x:Key="BorderLight">#8CD0E7</Color>                          <!-- Primary Blue frame-->
     <Color x:Key="ControlBackgroundLightColor">#138AC4</Color>          <!-- Darker  Blue Background-->

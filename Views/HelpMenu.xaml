@@ -2,11 +2,11 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:pmrk="clr-namespace:Playnite.FullscreenApp.Markup;assembly=Playnite.FullscreenApp">
 
-    <!-- Style pour le cadre du menu d'aide -->
+    <!-- Help menu frame style -->
     <Style x:Key="HelpMenuBorder" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource OverlayMenu}" />
         <Setter Property="Width" Value="{StaticResource DesignWidth}" />
-        <Setter Property="Margin" Value="0,0,300,0" /> <!-- Marge droite de 300 unités -->
+        <Setter Property="Margin" Value="0,0,300,0" /> <!-- Right margin of 300 units -->
 	<Setter Property="Background">
 			<Setter.Value>
 				<ImageBrush ImageSource="{ThemeFile 'Images/HelpBackground.png'}" Stretch="UniformToFill"/>
@@ -14,7 +14,7 @@
 		</Setter>
     </Style>
 
-    <!-- Style pour le bouton du menu d'aide -->
+    <!-- Help menu button style -->
     <Style x:Key="HelpMenuButton" BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx">
         <Setter Property="Margin" Value="0,20,20,0" />
         <Setter Property="Height" Value="50" />
@@ -53,7 +53,7 @@
         </Setter>
     </Style>
 
-    <!-- Modèle de données pour l'en-tête du menu d'aide -->
+    <!-- Help menu header data template -->
     <DataTemplate x:Key="HelpMenuHeaderTemplate">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="60,40">
             <Image Source="{ThemeFile 'Images/applogo_clean.png'}" Height="60"
@@ -61,7 +61,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de données pour le bouton de redémarrage de Playnite -->
+    <!-- Restart Playnite button data template -->
     <DataTemplate x:Key="HelpMenuRestartPlayniteButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="{DynamicResource LOCCrashRestartPlaynite}" VerticalAlignment="Center" Margin="30,5,0,0"/>
@@ -70,7 +70,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de données pour le bouton de mode sans échec -->
+    <!-- Safe mode button data template -->
     <DataTemplate x:Key="HelpMenuSafeModeButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="{DynamicResource LOCCrashRestartSafe}" VerticalAlignment="Center" Margin="30,5,0,0"/>
@@ -79,7 +79,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de données pour le bouton de retour d'informations -->
+    <!-- Feedback button data template -->
     <DataTemplate x:Key="HelpMenuFeedbackButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="{DynamicResource LOCMenuIssues}" VerticalAlignment="Center" Margin="30,5,0,0"/>

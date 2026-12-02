@@ -1,24 +1,24 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Style pour le contrôle FiltersAdditional -->
+    <!-- Style for the FiltersAdditional control -->
     <Style TargetType="{x:Type FiltersAdditional}">
         <Setter Property="Template">
             <Setter.Value>
-                <!-- Modèle de contrôle pour FiltersAdditional -->
+                <!-- Control template for FiltersAdditional -->
                 <ControlTemplate TargetType="{x:Type FiltersAdditional}">
-                    <!-- DockPanel contenant les éléments du contrôle -->
+                    <!-- DockPanel containing the control elements -->
                     <DockPanel Background="Transparent"
                                 MinWidth="{StaticResource FilterPanelWidth}"
                                 Margin="0,20,0,20"
                                 x:Name="PART_MenuHost">
-                        <!-- Bouton pour retourner en arrière -->
+                        <!-- Back button -->
                         <ButtonEx DockPanel.Dock="Top"
                                   Style="{DynamicResource FilterPanelNagivationBackButton}" Margin="25,30,35,20"
                                   x:Name="PART_ButtonBack"
                                   Content="{DynamicResource LOCFilters}" />
 
-                        <!-- Conteneur pour les éléments à afficher -->
+                        <!-- Container for the displayed items -->
                         <ItemsControlEx x:Name="PART_ItemsHost"
                                         Margin="0,0,0,20"
                                         DockPanel.Dock="Top" Focusable="False"

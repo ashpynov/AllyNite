@@ -15,33 +15,34 @@
     xmlns:math="clr-namespace:HexInnovation;assembly=MathConverter"
     mc:Ignorable="d">
 
-    <!-- Définition du style pour le type Main -->
+    <!-- Style for the Main control -->
     <Style TargetType="{x:Type Main}">
         <Setter Property="Template">
             <Setter.Value>
-                <!-- Définition du modèle de contrôle -->
+                <!-- Control template definition -->
                 <ControlTemplate TargetType="{x:Type Main}">
-                    <!-- Contenu du contrôle -->
+                    <!-- Control content -->
+                    <!-- Keep the background black while the initial interface loads. -->
+                    <Border Background="Black">
                     <Grid x:Name="PART_MainHost"
                         d:DesignWidth="{StaticResource DesignWidth}"
                         d:DesignHeight="{StaticResource DesignHeight}"
                         d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
 
 
-                        <!-- Style de la grille principale -->
+                        <!-- Main grid style -->
                         <Grid.Style>
                             <Style TargetType="Grid">
                                 <Setter Property="Background" Value="{DynamicResource OverlayMenu}" />
                                 <Setter Property="Opacity" Value="0" />
-                                <!-- Déclencheurs de style -->
                                 <Style.Triggers>
-                                    <EventTrigger RoutedEvent="Window.Loaded">
+                                    <EventTrigger RoutedEvent="Loaded">
                                         <BeginStoryboard>
                                             <Storyboard>
                                                 <DoubleAnimation Storyboard.TargetProperty="Opacity"
                                                     BeginTime="0:0:1"
-                                                    Duration="0:0:1"
-                                                    From="0" To="1" />
+                                                    Duration="0:0:0"
+                                                    To="1" />
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </EventTrigger>
@@ -128,7 +129,7 @@
                         </ContentControl>
 
 
-                        <!-- Grille pour la vidéo d'introduction -->
+                        <!-- Intro video grid -->
                         <!-- <Grid Name="IntroVideo" Panel.ZIndex="100">
                             <MediaElement x:Name="IntroVideoElement"
                                 Source="{ThemeFile 'Startup Video/IntroVideo.mp4'}"
@@ -167,7 +168,7 @@
                             </MediaElement>
                         </Grid>
  -->
-                        <!-- Grille pour l'hôte de la vue -->
+                        <!-- View host grid -->
 
                         <Grid x:Name="PART_ViewHost">
                             <Grid>  <!-- Control grid-->
@@ -250,15 +251,15 @@
                                 </Grid.InputBindings>
 
 
-                                <!-- Définition des lignes -->
+                                <!-- Row definitions -->
                                 <Grid.RowDefinitions>
-                                    <!-- Première ligne -->
+                                    <!-- First row -->
                                     <RowDefinition Height="120" />
-                                    <!-- Deuxième ligne -->
+                                    <!-- Second row -->
                                     <RowDefinition Height="*" />
-                                    <!-- Troisième ligne Cover -->
+                                    <!-- Third row: cover -->
                                     <RowDefinition Height="450" />
-                                    <!-- Quatrième ligne -->
+                                    <!-- Fourth row -->
                                     <RowDefinition Height="60" />
                                 </Grid.RowDefinitions>
 
@@ -297,7 +298,7 @@
                                             <Setter Property="Opacity" Value="1" />
                                             <Setter Property="Background">
                                                 <Setter.Value>
-                                                    <!-- Fond -->
+                                                    <!-- Background -->
                                                     <ImageBrush
                                                         ImageSource="{ThemeFile 'Images/Interface.png'}"
                                                         Stretch="UniformToFill" />
@@ -431,7 +432,7 @@
                                             Margin="0,5,0,0" />
                                     </StackPanel>
 
-                                    <!-- Filtre Bottom Bar-->
+                                    <!-- Filter bottom bar-->
                                     <Grid>
                                         <Grid.Style>
                                             <Style TargetType="Grid">
@@ -523,6 +524,7 @@
                                         Margin="0,0,0,0"
                                         Height="{DynamicResource ThemeBaseSizex2}"
                                         Width="{DynamicResource ThemeBaseSizex2}"
+                                        Background="Transparent"
                                         Grid.Column="3">
                                         <ButtonEx.Content>
                                             <TextBlock Text="&#xef08;"
@@ -1200,14 +1202,14 @@
                                     Panel.ZIndex="-46">
                                     <Grid.Style>
                                         <Style TargetType="Grid">
-                                            <!-- Définissez la couleur de fond souhaitée ici -->
+                                            <!-- Set the desired background color here -->
                                             <Setter Property="Background" Value="Black" />
                                             <Setter Property="Opacity" Value="1" />
                                             <Setter Property="VerticalAlignment" Value="Top" />
                                             <Setter Property="HorizontalAlignment" Value="Center" />
                                             <Setter Property="Height" Value="1080" />
 
-                                            <!-- Fond-->
+                                            <!-- Background-->
                                             <Setter Property="Grid.Row" Value="0" />
                                             <Setter Property="Grid.RowSpan" Value="4" />
                                             <Setter Property="Grid.ColumnSpan" Value="3" />
@@ -1720,7 +1722,7 @@
                                     </StackPanel>
                                 </Grid>
 
-                                                        <!-- Chemin du logo -->
+                                                        <!-- Logo path -->
                                 <!--Wallpaper Vertical List-->
                                 <Grid x:Name="DetailsPanel"
                                     Grid.Row="1"
@@ -2079,26 +2081,23 @@
                                                                 >
                                                                     <ScrollViewer.Resources>
                                                                         <math:MathConverter x:Key="DESCRIPTION_ScrollCondition" />
-                                                                        <Storyboard x:Key="DESCRIPTION_AutoScroll" RepeatBehavior="Forever">
-                                                                            <DoubleAnimationUsingKeyFrames
+                                                                        <!-- Accumulate distance at 30 DIPs/second; the offset binding adds 3-second pauses at both ends. -->
+                                                                        <Storyboard x:Key="DESCRIPTION_AutoScroll">
+                                                                            <DoubleAnimation
                                                                                 Storyboard.TargetName="PART_ScrollHtmlDescription"
                                                                                 Storyboard.TargetProperty="(FrameworkElement.Tag).(TranslateTransform.X)"
-                                                                                Duration="0:0:35.25">
-                                                                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
-                                                                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="0" />
-                                                                                <LinearDoubleKeyFrame KeyTime="0:0:32.25" Value="1" />
-                                                                                <LinearDoubleKeyFrame KeyTime="0:0:35.25" Value="1" />
-                                                                            </DoubleAnimationUsingKeyFrames>
+                                                                                From="0" To="30" Duration="0:0:1"
+                                                                                IsCumulative="True" RepeatBehavior="Forever" />
                                                                         </Storyboard>
                                                                     </ScrollViewer.Resources>
                                                                     <pbeh:ScrollViewerBehaviours.VerticalOffset>
-                                                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="x*y">
+                                                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="Min(y, Max(0, x % (y + 180) - 90))">
                                                                             <Binding Path="Tag.X" RelativeSource="{RelativeSource Self}" />
                                                                             <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource Self}" />
                                                                         </MultiBinding>
                                                                     </pbeh:ScrollViewerBehaviours.VerticalOffset>
                                                                     <ScrollViewer.Tag>
-                                                                        <!-- X: scroll progress; Y: whether automatic scrolling is active. -->
+                                                                        <!-- X: accumulated scroll distance; Y: whether automatic scrolling is active. -->
                                                                         <TranslateTransform>
                                                                             <TranslateTransform.Y>
                                                                                 <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}"
@@ -2701,7 +2700,7 @@
                                             Margin="10,0,15,0" />
                                     </StackPanel>
                                 </Border>
-                                <!--NombredeJeuxfiltrer-->
+                                <!--Filtered game count-->
                                 <Border Background="Transparent"
                                     Height="60" VerticalAlignment="Bottom"
                                     HorizontalAlignment="Right"
@@ -3133,6 +3132,7 @@
                             </MediaElement.Style>
                         </MediaElement>
                     </Grid>
+                    </Border>
 
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{PluginSettings Plugin=ThemeOptions, Path=Options[GameDetails]}"
@@ -3166,7 +3166,7 @@
                             <Setter TargetName="ToggleViewButton" Property="Style" Value="{DynamicResource ChangeDetailsButton}" />
                             <Setter TargetName="ToggleViewButton" Property="IsChecked" Value="{Binding ElementName=ChangeDetailsButton, Path=IsChecked, Mode=TwoWay}" />
 
-                            <!-- need to perevent flasing on list Mode-->
+                            <!-- Prevent flashing in list mode-->
                             <MultiDataTrigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard TargetName="PART_ListGameItemsAlt"
@@ -3361,7 +3361,7 @@
                             <Setter Property="Focusable" Value="False" TargetName="PART_ButtonNotifications" />
                         </DataTrigger>
 
-                        <!-- Workaroud of swapped confirmation and button is focused -->
+                        <!-- Workaround for swapped confirmation buttons when the button has focus -->
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding ElementName=TopButtonPanel, Path=IsKeyboardFocusWithin }" Value="True" />

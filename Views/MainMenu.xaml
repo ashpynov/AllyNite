@@ -3,7 +3,7 @@
     xmlns:p="clr-namespace:Playnite;assembly=Playnite"
     xmlns:pmrk="clr-namespace:Playnite.FullscreenApp.Markup;assembly=Playnite.FullscreenApp">
 
-    <!-- Style pour le cadre du menu principal -->
+    <!-- Main menu frame style -->
     <Style x:Key="MainMenuBorder" TargetType="Border">
         <!-- <Setter Property="Background" Value="{DynamicResource OverlayMenu}" /> -->
         <Setter Property="Height" Value="1020" />
@@ -18,7 +18,7 @@
             <EventTrigger RoutedEvent="Window.Loaded">
                 <BeginStoryboard>
                     <Storyboard>
-                        <!-- Force to use left column to be nonstandart screen height friendly -->
+                        <!-- Use the left column to accommodate nonstandard screen heights -->
                         <Int32Animation Storyboard.TargetProperty="(Grid.Column)" Duration="0:0:0" To ="0"/>
                         <DoubleAnimation Storyboard.TargetProperty="Opacity" Duration="0:0:0.2"
                             From="0" To="1" />
@@ -102,7 +102,7 @@
     </Style>
 
 
-    <!-- Modèle de l'en-tête du menu principal -->
+    <!-- Main menu header template -->
     <DataTemplate x:Key="MainMenuHeaderTemplate">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
             <Image Source="{ThemeFile 'Images/Allynite.png'}" Height="{DynamicResource ThemeBaseSizex2}"
@@ -110,7 +110,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour accéder aux paramètres -->
+    <!-- Settings button template -->
     <DataTemplate x:Key="MainMenuSettingsButtonTemplate">
         <StackPanel Orientation="Horizontal"  >
             <TextBlock Text="&#xe713;" FontFamily="Segoe Fluent Icons"
@@ -120,7 +120,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour mettre à jour la bibliothèque -->
+    <!-- Update library button template -->
     <DataTemplate x:Key="MainMenuLibUpdateButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe777;" FontFamily="Segoe Fluent Icons"
@@ -130,7 +130,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour annuler la mise à jour de la bibliothèque -->
+    <!-- Cancel library update button template -->
     <DataTemplate x:Key="MainMenuCancelLibUpdateButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe711;" FontFamily="Segoe Fluent Icons"
@@ -141,7 +141,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour quitter Playnite -->
+    <!-- Exit Playnite button template -->
     <DataTemplate x:Key="MainMenuExitPlayniteButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe711;" FontFamily="Segoe Fluent Icons"
@@ -151,7 +151,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour basculer vers le bureau -->
+    <!-- Switch to desktop button template -->
     <DataTemplate x:Key="MainMenuSwithDesktopButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xf3b1;" FontFamily="Segoe Fluent Icons"
@@ -161,7 +161,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour sélectionner un jeu aléatoire -->
+    <!-- Random game button template -->
     <DataTemplate x:Key="MainMenuRandomGameButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe8b1;" FontFamily="Segoe Fluent Icons"
@@ -171,7 +171,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour arrêter le système -->
+    <!-- Shut down button template -->
     <DataTemplate x:Key="MainMenuShutdowButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe7e8;" FontFamily="Segoe Fluent Icons"
@@ -181,7 +181,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour suspendre le système -->
+    <!-- Sleep button template -->
     <DataTemplate x:Key="MainMenuSuspendButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe708;" FontFamily="Segoe Fluent Icons"
@@ -191,7 +191,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour hiberner le système -->
+    <!-- Hibernate button template -->
     <DataTemplate x:Key="MainMenuHibernateButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe121;" FontFamily="Segoe Fluent Icons"
@@ -201,7 +201,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour redémarrer le système -->
+    <!-- Restart system button template -->
     <DataTemplate x:Key="MainMenuRestartButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe72c;" FontFamily="Segoe Fluent Icons"
@@ -220,7 +220,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour accéder à l'aide -->
+    <!-- Help button template -->
     <DataTemplate x:Key="MainMenuHelpButtonTemplate">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="&#xe897;" FontFamily="Segoe Fluent Icons"
@@ -230,7 +230,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <!-- Modèle de bouton pour supporter sur Patreon -->
+    <!-- Support on Patreon button template -->
     <DataTemplate x:Key="MainMenuPatreonButtonTemplate">
         <StackPanel Orientation="Horizontal" Focusable="False">
             <Image Source="{ThemeFile 'Images/patreon.png'}" Stretch="Uniform"

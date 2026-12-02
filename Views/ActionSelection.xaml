@@ -1,29 +1,29 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Style du bouton de sélection d'action -->
+	<!-- Action selection button style -->
 	<Style x:Key="ActionSelectionButton" BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx">
 		<Setter Property="Margin" Value="0,0,0,5" />
-		<!-- Marge inférieure -->
+		<!-- Bottom margin -->
 		<Setter Property="Height" Value="{DynamicResource FontSizeLarge}"  />
-		<!-- Hauteur fixe -->
+		<!-- Fixed height -->
 		<Setter Property="HorizontalAlignment" Value="Stretch" />
-		<!-- Alignement horizontal étendu -->
+		<!-- Stretch horizontally -->
 		<Setter Property="HorizontalContentAlignment" Value="Left" />
-		<!-- Alignement horizontal à gauche -->
+		<!-- Left horizontal alignment -->
 		<Setter Property="VerticalContentAlignment" Value="Center" />
-		<!-- Alignement vertical centré -->
+		<!-- Center vertically -->
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="Button">
 					<Grid Background="{TemplateBinding Background}">
-						<!-- Bordure principale pour les animations -->
+						<!-- Main border for animations -->
 						<Border x:Name="MainBorder" Margin="0,0,0,0" BorderThickness="3" Opacity="1" Style="{DynamicResource SolidBorderLightStyle}" Tag="False" Visibility="Collapsed" >
 						</Border>
-						<!-- Bordure de clignotement pour les animations -->
+						<!-- Flashing border for animations -->
 						<Border x:Name="FlashMenuBorder" Margin="5" Style="{DynamicResource AnimatedFlashMenu}" Tag="False" Visibility="Collapsed">
 						</Border>
-						<!-- Texte à l'intérieur du bouton -->
+						<!-- Text inside the button -->
 						<TextBlock Style="{DynamicResource ThemeTextBlockBaseStyle}"
 									Margin="10,5,10,0" DockPanel.Dock="Left"
 									Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap"
@@ -32,16 +32,16 @@
 							<ContentPresenter />
 						</TextBlock>
 					</Grid>
-					<!-- Déclencheurs de la Template -->
+					<!-- Template triggers -->
 					<ControlTemplate.Triggers>
-						<!-- Lorsque le bouton est en focus -->
+						<!-- When the button has focus -->
 						<Trigger Property="IsFocused" Value="True">
 							<Setter Property="Tag" Value="True" TargetName="MainBorder" />
 							<Setter Property="Tag" Value="True" TargetName="FlashMenuBorder" />
 							<Setter Property="Visibility" Value="Visible" TargetName="MainBorder" />
 							<Setter Property="Visibility" Value="Visible" TargetName="FlashMenuBorder" />
 						</Trigger>
-						<!-- Lorsque la souris survole le bouton -->
+						<!-- When the mouse hovers over the button -->
 						<Trigger Property="IsMouseOver" Value="True">
 							<Setter Property="Foreground" Value="{DynamicResource SelectionLightBrush}" />
 						</Trigger>
@@ -51,29 +51,29 @@
 		</Setter>
 	</Style>
 
-	<!-- Style du conteneur de sélection d'action -->
+	<!-- Action selection container style -->
 	<Style x:Key="ActionSelectionBorder" TargetType="Border">
 		<Setter Property="CornerRadius" Value="0" />
-		<!-- Coins arrondis -->
+		<!-- Rounded corners -->
 		<Setter Property="Padding" Value="10" />
-		<!-- Remplissage intérieur -->
+		<!-- Padding -->
 		<Setter Property="Background" Value="{DynamicResource ControlBackgroundDarkBrush}" />
-		<!-- Fond sombre -->
+		<!-- Dark background -->
 	</Style>
 
-	<!-- Style du texte d'en-tête de sélection d'action -->
+	<!-- Action selection header text style -->
 	<Style x:Key="ActionSelectionHeaderText" BasedOn="{StaticResource ThemeTextBlockBaseStyle}" TargetType="TextBlock" >
 		<Setter Property="VerticalAlignment" Value="Center" />
-		<!-- Alignement vertical centré -->
+		<!-- Center vertically -->
 		<Setter Property="HorizontalAlignment" Value="Stretch" />
-		<!-- Alignement horizontal étendu -->
+		<!-- Stretch horizontally -->
 		<Setter Property="TextWrapping" Value="Wrap" />
-		<!-- Enveloppement du texte -->
+		<!-- Text wrapping -->
 		<Setter Property="Padding" Value="15,15,15,10" />
-		<!-- Remplissage intérieur -->
+		<!-- Padding -->
 		<Setter Property="Margin" Value="0,0,0,10" />
-		<!-- Marge inférieure -->
+		<!-- Bottom margin -->
 		<Setter Property="Background" Value="{DynamicResource ControlBackgroundDarkBrush}" />
-		<!-- Fond sombre -->
+		<!-- Dark background -->
 	</Style>
 </ResourceDictionary>
