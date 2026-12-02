@@ -12,6 +12,7 @@
     xmlns:Behaviors="clr-namespace:Microsoft.Xaml.Behaviors;assembly=Microsoft.Xaml.Behaviors"
     xmlns:BehaviorsCore="clr-namespace:Microsoft.Xaml.Behaviors.Core;assembly=Microsoft.Xaml.Behaviors"
     xmlns:BehaviorsMedia="clr-namespace:Microsoft.Xaml.Behaviors.Media;assembly=Microsoft.Xaml.Behaviors"
+    xmlns:math="clr-namespace:HexInnovation;assembly=MathConverter"
     mc:Ignorable="d">
 
     <!-- Définition du style pour le type Main -->
@@ -751,161 +752,85 @@
                                     pbeh:FocusBahaviors.FocusBinding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}"
                                 >
                                     <Grid.Resources>
-                                        <Storyboard x:Key="FILTER_SwipeLeft"
-                                            TargetName="FILTER_GRID">
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_NameImageGrid"
-                                                To="1920,0,-1920,0"
-                                                Duration="0:0:0.25"
-                                                AccelerationRatio="0.9" />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_BackgroundImage"
-                                                To="0,-25,-50,-25"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0"
-                                            />
-
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Tag">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0"
-                                                    Value="{Binding Tag, ElementName=FILTER_PreviousName}" />
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Tag, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Content">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0"
-                                                    Value="{Binding Content, ElementName=FILTER_PreviousName}" />
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Content, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_NameImageGrid"
-                                                From="-1920,0,1920,0"
-                                                To="0,0,0,0"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0.25"
-                                            />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_BackgroundImage"
-                                                From="-50,-25,0,-25"
-                                                To="-25"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0.25"
-                                            />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_GameCount"
-                                                From="-3900,0,3900,60"
-                                                To="0,0,0,60"
-                                                Duration="0:0:0.5"
-                                                BeginTime="0:0:0"
-                                            />
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="FILTER_GameCount"
-                                                Storyboard.TargetProperty="Opacity"
-                                                Duration="0:0:2"
-                                                AccelerationRatio="0.5"
-                                                From="0" To="1"
-                                            />
+                                        <!-- Both layers use the same presentation; animations never change filter data. -->
+                                        <DataTemplate x:Key="FILTER_Presentation">
+                                            <Grid>
+                                                <Image x:Name="Image" Stretch="Uniform"
+                                                    RenderOptions.BitmapScalingMode="Fant"
+                                                    Source="{ThemeFileBinding Tag, PathFormat='Icons/FilterLarge/{0}.png'}" />
+                                                <Viewbox VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" MaxHeight="150">
+                                                        <TextBlock Text="&#xed12;" FontFamily="{StaticResource FontIcoFont}"
+                                                            FontSize="120" Foreground="White" Margin="0,0,20,0">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Tag}" Value="Search">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Content}" TextWrapping="WrapWithOverflow"
+                                                            TextTrimming="CharacterEllipsis" FontSize="140" FontWeight="Bold"
+                                                            MaxWidth="1500" LineStackingStrategy="BlockLineHeight" LineHeight="150"
+                                                            VerticalAlignment="Center" TextAlignment="Center" Foreground="White">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Source, ElementName=Image}" Value="{x:Null}">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </Viewbox>
+                                            </Grid>
+                                        </DataTemplate>
+                                        <Style x:Key="FILTER_Layer" TargetType="Grid">
+                                            <Setter Property="MaxWidth" Value="1500" />
+                                            <Setter Property="MaxHeight" Value="400" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Opacity, ElementName=FILTER_GRID}" Value="1">
+                                                    <Setter Property="Effect">
+                                                        <Setter.Value>
+                                                            <DropShadowEffect ShadowDepth="2" Color="Black" RenderingBias="Quality" BlurRadius="10" Opacity="1" />
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                        <Storyboard x:Key="FILTER_Previous" FillBehavior="Stop" Duration="0:0:0.25">
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_NameImageGrid"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="-1920" To="0" Duration="0:0:0.25" DecelerationRatio="0.7" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_PreviousLayer"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="0" To="1920" Duration="0:0:0.25" AccelerationRatio="0.7" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_PreviousLayer"
+                                                Storyboard.TargetProperty="Opacity" From="1" To="1" Duration="0:0:0.25" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_BackgroundImage"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="-25" To="0" Duration="0:0:0.25" />
                                         </Storyboard>
-                                        <Storyboard x:Key="FILTER_SwipeRight"
-                                            TargetName="FILTER_GRID">
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_NameImageGrid"
-                                                To="-1920,0,1920,0"
-                                                Duration="0:0:0.25"
-                                                AccelerationRatio="0.9" />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_BackgroundImage"
-                                                To="-50,-25,0,-25"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0"
-                                            />
-
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Tag">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0"
-                                                    Value="{Binding Tag, ElementName=FILTER_PreviousName}" />
-                                                 <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Tag, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Content">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0"
-                                                    Value="{Binding Content, ElementName=FILTER_PreviousName}" />
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Content, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_NameImageGrid"
-                                                From="1920,0,-1920,0"
-                                                To="0,0,0,0"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0.25"
-                                                DecelerationRatio="0.3" />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_BackgroundImage"
-                                                From="0,-25,-50,-25"
-                                                To="-25"
-                                                Duration="0:0:0.25"
-                                                BeginTime="0:0:0.25"
-                                            />
-                                            <ThicknessAnimation
-                                                Storyboard.TargetProperty="Margin"
-                                                Storyboard.TargetName="FILTER_GameCount"
-                                                From="3900,0,-3900,60"
-                                                To="0,0,0,60"
-                                                Duration="0:0:0.5"
-                                                BeginTime="0:0:0"
-                                            />
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="FILTER_GameCount"
-                                                Storyboard.TargetProperty="Opacity"
-                                                Duration="0:0:2"
-                                                AccelerationRatio="0.5"
-                                                From="0" To="1"
-                                            />
-
+                                        <Storyboard x:Key="FILTER_Next" FillBehavior="Stop" Duration="0:0:0.25">
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_NameImageGrid"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="1920" To="0" Duration="0:0:0.25" DecelerationRatio="0.7" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_PreviousLayer"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="0" To="-1920" Duration="0:0:0.25" AccelerationRatio="0.7" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_PreviousLayer"
+                                                Storyboard.TargetProperty="Opacity" From="1" To="1" Duration="0:0:0.25" />
+                                            <DoubleAnimation Storyboard.TargetName="FILTER_BackgroundImage"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                From="25" To="0" Duration="0:0:0.25" />
                                         </Storyboard>
-
-                                        <Storyboard x:Key="FILTER_NoSwipe"
-                                            TargetName="FILTER_GRID">
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Tag">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Tag, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-                                            <ObjectAnimationUsingKeyFrames
-                                                Storyboard.TargetName="FILTER_CurrentName"
-                                                Storyboard.TargetProperty="Content">
-                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.25"
-                                                    Value="{Binding Content, ElementName=FILTER_Actual}" />
-                                            </ObjectAnimationUsingKeyFrames>
-                                        </Storyboard>
-
-                                        <p:BindingProxy x:Key="FILTER_ActualImagePath"
-                                            Data="{Binding ElementName=FILTER_CurrentName}" />
-                                        <p:BindingProxy x:Key="FILTER_PreviousImagePath"
-                                            Data="{Binding ElementName=FILTER_PreviousName}" />
-
                                     </Grid.Resources>
 
                                     <Grid.InputBindings>
@@ -973,6 +898,11 @@
                                             CommandParameter="{Binding ElementName=FILTER_Right}"
                                         />
                                         <KeyBinding
+                                            Key="{Binding ElementName=GAMEPAD_Confirm, Path=Content}"
+                                            Command="{Binding Content.TouchTag, ElementName=ThemeOptions_Command}"
+                                            CommandParameter="{Binding ElementName=FILTER_Hide}"
+                                        />
+                                        <KeyBinding
                                             Key="Enter"
                                             Command="{Binding Content.TouchTag, ElementName=ThemeOptions_Command}"
                                             CommandParameter="{Binding ElementName=FILTER_Hide}"
@@ -1002,45 +932,23 @@
                                     <StackPanel>
                                         <ContentControl
                                             x:Name="FILTER_Visible"
-                                            Visibility="Visible"
+                                            Tag="{PluginSettings Plugin=ThemeOptions, Path=Options[FullscreenFilter], Mode=TwoWay, FallbackValue=Visible}"
+                                            Visibility="{Binding Tag, RelativeSource={RelativeSource Self}, Mode=TwoWay, FallbackValue=Visible}"
                                             Opacity="0"
                                         />
-                                        <ContentControl
-                                            x:Name="FILTER_Direction"
-                                            Visibility="Collapsed"
-                                            Content="{StaticResource FILTER_SwipeLeft}"
-                                        />
-                                        <ContentControl
-                                            x:Name="FILTER_PreviousName"
-                                            Visibility="Collapsed"
-                                        />
-                                        <ContentControl
-                                            x:Name="FILTER_CurrentName"
-                                            Visibility="Collapsed"
-                                            Tag="{Binding Tag, ElementName=FILTER_CalcFiterName}"
-                                            Content="{Binding Content, ElementName=FILTER_CalcFiterName}"
-                                        />
-
-                                        <ContentControl x:Name="FILTER_ActivePreset" Visibility="Collapsed">
-                                            <ContentControl.Tag>
-                                                <PriorityBinding>
-                                                    <!-- <Binding ElementName="ThemeOptions_AutoFilter" Path="Content.ActiveFilterPreset" /> -->
-                                                    <Binding Path="ActiveFilterPreset" />
-                                                </PriorityBinding>
-                                            </ContentControl.Tag>
-                                        </ContentControl>
+                                        <ContentControl x:Name="FILTER_PreviousName" Visibility="Collapsed" />
                                         <ContentControl
                                             x:Name="FILTER_CalcFiterName"
                                             Visibility="Collapsed"
                                         >
                                             <ContentControl.Style>
                                                 <Style TargetType="ContentControl">
-                                                    <Setter Property="Tag" Value="{Binding Tag.Name, ElementName=FILTER_ActivePreset, FallbackValue='None', TargetNullValue='None'}" />
-                                                    <Setter Property="Content" Value="{Binding Tag.Name, ElementName=FILTER_ActivePreset, FallbackValue='None', TargetNullValue='None'}" />
+                                                    <Setter Property="Tag" Value="{Binding ActiveFilterPreset.Name, FallbackValue='None', TargetNullValue='None'}" />
+                                                    <Setter Property="Content" Value="{Binding ActiveFilterPreset.Name, FallbackValue='None', TargetNullValue='None'}" />
                                                     <Style.Triggers>
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
-                                                                <Condition Binding="{Binding Tag.Name, ElementName=FILTER_ActivePreset, FallbackValue='None'}" Value="None" />
+                                                                <Condition Binding="{Binding ActiveFilterPreset.Name, FallbackValue='None'}" Value="None" />
                                                                 <Condition Binding="{Binding IsExtraFilterActive}" Value="True" />
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="Tag" Value="Custom" />
@@ -1084,96 +992,74 @@
                                         </ContentControl>
 
 
-                                        <ContentControl
-                                            x:Name="FILTER_Left"
-                                            Tag="{Binding NotifyOnTargetUpdated=true}"
-                                            Visibility="Collapsed">
+                                        <ContentControl x:Name="FILTER_Left" Visibility="Collapsed"
+                                            Tag="{Binding NotifyOnTargetUpdated=true}">
                                             <Behaviors:Interaction.Triggers>
+                                                <!-- Stop, capture the old presentation, then select the filter. -->
                                                 <Behaviors:EventTrigger EventName="TargetUpdated">
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_PreviousName}"
-                                                        PropertyName="Tag"
-                                                        Value="{Binding Tag, ElementName=FILTER_CurrentName}"
-                                                    />
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_PreviousName}"
-                                                        PropertyName="Content"
-                                                        Value="{Binding Content, ElementName=FILTER_CurrentName}"
-                                                    />
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_Direction}"
-                                                        PropertyName="Content"
-                                                        Value="{DynamicResource FILTER_SwipeLeft}"
-                                                    />
-                                                    <Behaviors:InvokeCommandAction>
-                                                        <Behaviors:InvokeCommandAction.Command>
-                                                            <PriorityBinding>
-                                                                <!-- <Binding ElementName="ThemeOptions_AutoFilter" Path="Content.PrevFilterViewCommand" /> -->
-                                                                <Binding Path="PrevFilterViewCommand" />
-                                                            </PriorityBinding>
-                                                        </Behaviors:InvokeCommandAction.Command>
-                                                    </Behaviors:InvokeCommandAction>
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Previous}" ControlStoryboardOption="Stop" />
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Next}" ControlStoryboardOption="Stop" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_PreviousName}"
+                                                        PropertyName="Tag" Value="{Binding Tag, ElementName=FILTER_CalcFiterName}" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_PreviousName}"
+                                                        PropertyName="Content" Value="{Binding Content, ElementName=FILTER_CalcFiterName}" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_Left}"
+                                                        PropertyName="Content" Value="{Binding ActiveFilterPreset}" />
+                                                    <Behaviors:InvokeCommandAction Command="{Binding PrevFilterViewCommand}" />
+                                                </Behaviors:EventTrigger>
+                                                <!-- Registered after selection. Comparison refreshes its bindings before evaluation. -->
+                                                <Behaviors:EventTrigger EventName="TargetUpdated">
+                                                    <Behaviors:Interaction.Behaviors>
+                                                        <BehaviorsCore:ConditionBehavior>
+                                                            <BehaviorsCore:ConditionalExpression>
+                                                                <BehaviorsCore:ComparisonCondition
+                                                                    LeftOperand="{Binding Content, ElementName=FILTER_Left}"
+                                                                    Operator="NotEqual" RightOperand="{Binding ActiveFilterPreset}" />
+                                                            </BehaviorsCore:ConditionalExpression>
+                                                        </BehaviorsCore:ConditionBehavior>
+                                                    </Behaviors:Interaction.Behaviors>
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Previous}" ControlStoryboardOption="Play" />
                                                 </Behaviors:EventTrigger>
                                             </Behaviors:Interaction.Triggers>
                                         </ContentControl>
 
-                                        <ContentControl
-                                            x:Name="FILTER_Right"
-                                            Tag="{Binding NotifyOnTargetUpdated=true}"
-                                            Visibility="Collapsed">
+                                        <ContentControl x:Name="FILTER_Right" Visibility="Collapsed"
+                                            Tag="{Binding NotifyOnTargetUpdated=true}">
                                             <Behaviors:Interaction.Triggers>
+                                                <!-- Stop, capture the old presentation, then select the filter. -->
                                                 <Behaviors:EventTrigger EventName="TargetUpdated">
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_PreviousName}"
-                                                        PropertyName="Tag"
-                                                        Value="{Binding Tag, ElementName=FILTER_CurrentName}"
-                                                    />
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_PreviousName}"
-                                                        PropertyName="Content"
-                                                        Value="{Binding Content, ElementName=FILTER_CurrentName}"
-                                                    />
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_Direction}"
-                                                        PropertyName="Content"
-                                                        Value="{DynamicResource FILTER_SwipeRight}"
-                                                    />
-                                                    <Behaviors:InvokeCommandAction>
-                                                        <Behaviors:InvokeCommandAction.Command>
-                                                            <PriorityBinding>
-                                                                <!-- <Binding ElementName="ThemeOptions_Command" Path="Content.NextFilterViewCommand" /> -->
-                                                                <Binding Path="NextFilterViewCommand" />
-                                                            </PriorityBinding>
-                                                        </Behaviors:InvokeCommandAction.Command>
-                                                    </Behaviors:InvokeCommandAction>
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Previous}" ControlStoryboardOption="Stop" />
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Next}" ControlStoryboardOption="Stop" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_PreviousName}"
+                                                        PropertyName="Tag" Value="{Binding Tag, ElementName=FILTER_CalcFiterName}" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_PreviousName}"
+                                                        PropertyName="Content" Value="{Binding Content, ElementName=FILTER_CalcFiterName}" />
+                                                    <BehaviorsCore:ChangePropertyAction TargetObject="{Binding ElementName=FILTER_Right}"
+                                                        PropertyName="Content" Value="{Binding ActiveFilterPreset}" />
+                                                    <Behaviors:InvokeCommandAction Command="{Binding NextFilterViewCommand}" />
+                                                </Behaviors:EventTrigger>
+                                                <!-- Registered after selection. Comparison refreshes its bindings before evaluation. -->
+                                                <Behaviors:EventTrigger EventName="TargetUpdated">
+                                                    <Behaviors:Interaction.Behaviors>
+                                                        <BehaviorsCore:ConditionBehavior>
+                                                            <BehaviorsCore:ConditionalExpression>
+                                                                <BehaviorsCore:ComparisonCondition
+                                                                    LeftOperand="{Binding Content, ElementName=FILTER_Right}"
+                                                                    Operator="NotEqual" RightOperand="{Binding ActiveFilterPreset}" />
+                                                            </BehaviorsCore:ConditionalExpression>
+                                                        </BehaviorsCore:ConditionBehavior>
+                                                    </Behaviors:Interaction.Behaviors>
+                                                    <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource FILTER_Next}" ControlStoryboardOption="Play" />
                                                 </Behaviors:EventTrigger>
                                             </Behaviors:Interaction.Triggers>
                                         </ContentControl>
 
-                                        <ContentControl x:Name="FILTER_Actual"
-                                            Visibility="Collapsed"
-                                            Tag="{Binding Tag, ElementName=FILTER_CalcFiterName, NotifyOnTargetUpdated=true}"
-                                            Content="{Binding Content, ElementName=FILTER_CalcFiterName, NotifyOnTargetUpdated=true}"
-                                        >
-                                            <Behaviors:Interaction.Triggers>
-                                                <Behaviors:EventTrigger EventName="TargetUpdated">
-                                                    <BehaviorsMedia:ControlStoryboardAction
-                                                        Storyboard="{Binding ElementName=FILTER_Direction, Path=Content}"
-                                                        ControlStoryboardOption="Play"
-                                                    />
-                                                    <BehaviorsCore:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=FILTER_Direction}"
-                                                        PropertyName="Content"
-                                                        Value="{DynamicResource FILTER_NoSwipe}"
-                                                    />
-                                                </Behaviors:EventTrigger>
-                                            </Behaviors:Interaction.Triggers>
-                                        </ContentControl>
                                     </StackPanel>
                                     <Grid>
                                         <Grid
-                                            x:Name="FILTER_BackgroundImage"
+                                            x:Name="FILTER_BackgroundImage" DataContext="{Binding ElementName=FILTER_CalcFiterName}"
                                             HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
                                             <Grid.Style>
                                                 <Style TargetType="Grid">
                                                     <Setter Property="Margin" Value="-25" />
@@ -1187,87 +1073,24 @@
                                                 Stretch="UniformToFill"
                                                 VerticalAlignment="Bottom"
                                                 HorizontalAlignment="Center"
-                                                Source="{ThemeFileBinding Data.Tag, Source={StaticResource FILTER_ActualImagePath}, PathFormat='Icons/FilterBackground/{0}.jpg'}">
+                                                Source="{ThemeFileBinding Tag, PathFormat='Icons/FilterBackground/{0}.jpg'}">
                                             </Image>
                                         </Grid>
-                                        <Grid x:Name="FILTER_NameImageGrid">
-                                            <Image x:Name="FilterImage"
-                                                RenderOptions.BitmapScalingMode="Fant"
-                                                RenderTransformOrigin="0.5,0.5"
-                                                Stretch="Uniform"
-                                                MaxWidth="1200"
-                                                Source="{ThemeFileBinding Data.Tag, Source={StaticResource FILTER_ActualImagePath}, PathFormat='Icons/FilterLarge/{0}.png'}"
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center">
-                                            </Image>
-
-                                            <Viewbox VerticalAlignment="Center">
-                                                <StackPanel
-                                                    Orientation="Horizontal"
-                                                    VerticalAlignment="Center"
-                                                    HorizontalAlignment="Center"
-                                                    MaxHeight="150" >
-                                                    <TextBlock Text="&#xed12;"
-                                                        FontFamily="{StaticResource FontIcoFont}"
-                                                        FontSize="120"
-                                                        TextAlignment="Center"
-                                                        VerticalAlignment="Center"
-                                                        Foreground="White"
-                                                        Margin="0,0,20,0"
-                                                        Visibility="{Binding IsSearchActive, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                                    />
-                                                    <Viewbox VerticalAlignment="Center">
-                                                        <TextBlock
-                                                            Text="{Binding Content, ElementName=FILTER_CurrentName}"
-                                                            TextWrapping="WrapWithOverflow"
-                                                            TextTrimming="CharacterEllipsis"
-                                                            FontSize="140"
-                                                            FontWeight="Bold"
-                                                            MaxWidth="1500"
-                                                            LineStackingStrategy="BlockLineHeight"
-                                                            LineHeight="150"
-                                                            VerticalAlignment="Center"
-                                                            TextAlignment="Center"
-                                                            Foreground="White">
-                                                            <TextBlock.Style>
-                                                                <Style TargetType="TextBlock">
-                                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                                    <Style.Triggers>
-                                                                        <!-- Déclencheurs de visibilité -->
-                                                                        <MultiDataTrigger>
-                                                                            <MultiDataTrigger.Conditions>
-                                                                                <Condition Binding="{Binding ElementName=FilterImage, Path=Source}" Value="{x:Null}"/>
-                                                                            </MultiDataTrigger.Conditions>
-                                                                            <Setter Property="Visibility" Value="Visible" />
-                                                                        </MultiDataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </TextBlock.Style>
-                                                        </TextBlock>
-                                                    </Viewbox>
-                                                </StackPanel>
-                                            </Viewbox>
-
-
-                                            <Grid.Style>
-                                                <Style TargetType="Grid">
-                                                    <Setter Property="Margin" Value="0" />
-                                                    <Setter Property="MaxWidth" Value="1500" />
-                                                    <Setter Property="MaxHeight" Value="400" />
-                                                    <Setter Property="Visibility" Value="Visible" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding ElementName=FILTER_GRID, Path=Opacity}" Value="1">
-                                                            <Setter Property="Effect">
-                                                                <Setter.Value>
-                                                                    <DropShadowEffect ShadowDepth="2" Color="Black"
-                                                                        RenderingBias="Quality" BlurRadius="10"
-                                                                        Opacity="1" />
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Grid.Style>
+                                        <!-- Clip the moving layers, without clipping the background or its fade. -->
+                                        <Grid ClipToBounds="True">
+                                            <Grid x:Name="FILTER_PreviousLayer" Style="{StaticResource FILTER_Layer}"
+                                                Opacity="0" IsHitTestVisible="False">
+                                                <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
+                                                <ContentPresenter Content="{Binding ElementName=FILTER_PreviousName}"
+                                                    ContentTemplate="{StaticResource FILTER_Presentation}"
+                                                    MaxWidth="{Binding MaxWidth, ElementName=FilterImage}" />
+                                            </Grid>
+                                            <Grid x:Name="FILTER_NameImageGrid" Style="{StaticResource FILTER_Layer}">
+                                                <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
+                                                <ContentPresenter x:Name="FilterImage" MaxWidth="1200"
+                                                    Content="{Binding ElementName=FILTER_CalcFiterName}"
+                                                    ContentTemplate="{StaticResource FILTER_Presentation}" />
+                                            </Grid>
                                         </Grid>
                                         <Grid x:Name="FILTER_FadeImage">
                                             <Grid.Style>
@@ -2247,13 +2070,77 @@
                                                                     </TextBlock>
                                                                 </DockPanel>
 
-                                                                <ScrollViewerEx
+                                                                <ScrollViewer
                                                                     x:Name="PART_ScrollHtmlDescription"
                                                                     FocusVisualStyle="{x:Null}"
                                                                     Margin="20,20,20,20"
                                                                     pbeh:FocusBahaviors.FocusBinding="{Binding ElementName=LIST_GameDetails, Path=IsFocused }"
                                                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
                                                                 >
+                                                                    <ScrollViewer.Resources>
+                                                                        <math:MathConverter x:Key="DESCRIPTION_ScrollCondition" />
+                                                                        <Storyboard x:Key="DESCRIPTION_AutoScroll" RepeatBehavior="Forever">
+                                                                            <DoubleAnimationUsingKeyFrames
+                                                                                Storyboard.TargetName="PART_ScrollHtmlDescription"
+                                                                                Storyboard.TargetProperty="(FrameworkElement.Tag).(TranslateTransform.X)"
+                                                                                Duration="0:0:35.25">
+                                                                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                                                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="0" />
+                                                                                <LinearDoubleKeyFrame KeyTime="0:0:32.25" Value="1" />
+                                                                                <LinearDoubleKeyFrame KeyTime="0:0:35.25" Value="1" />
+                                                                            </DoubleAnimationUsingKeyFrames>
+                                                                        </Storyboard>
+                                                                    </ScrollViewer.Resources>
+                                                                    <pbeh:ScrollViewerBehaviours.VerticalOffset>
+                                                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="x*y">
+                                                                            <Binding Path="Tag.X" RelativeSource="{RelativeSource Self}" />
+                                                                            <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource Self}" />
+                                                                        </MultiBinding>
+                                                                    </pbeh:ScrollViewerBehaviours.VerticalOffset>
+                                                                    <ScrollViewer.Tag>
+                                                                        <!-- X: scroll progress; Y: whether automatic scrolling is active. -->
+                                                                        <TranslateTransform>
+                                                                            <TranslateTransform.Y>
+                                                                                <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}"
+                                                                                    ConverterParameter="x &amp;&amp; !y &amp;&amp; z &gt; 0 ? 1 : 0">
+                                                                                    <Binding Path="IsVisible" ElementName="PART_ScrollHtmlDescription" />
+                                                                                    <Binding Path="IsKeyboardFocusWithin" ElementName="PART_ScrollHtmlDescription" />
+                                                                                    <Binding Path="ScrollableHeight" ElementName="PART_ScrollHtmlDescription" />
+                                                                                </MultiBinding>
+                                                                            </TranslateTransform.Y>
+                                                                        </TranslateTransform>
+                                                                    </ScrollViewer.Tag>
+                                                                    <Behaviors:Interaction.Triggers>
+                                                                        <BehaviorsCore:DataTrigger Binding="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" Value="1">
+                                                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                                                        </BehaviorsCore:DataTrigger>
+                                                                        <BehaviorsCore:DataTrigger Binding="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" Value="0">
+                                                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Pause" />
+                                                                        </BehaviorsCore:DataTrigger>
+                                                                        <BehaviorsCore:PropertyChangedTrigger Binding="{Binding ScrollableHeight, ElementName=PART_ScrollHtmlDescription}">
+                                                                            <Behaviors:Interaction.Behaviors>
+                                                                                <BehaviorsCore:ConditionBehavior>
+                                                                                    <BehaviorsCore:ConditionalExpression>
+                                                                                        <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" RightOperand="1" />
+                                                                                    </BehaviorsCore:ConditionalExpression>
+                                                                                </BehaviorsCore:ConditionBehavior>
+                                                                            </Behaviors:Interaction.Behaviors>
+                                                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                                                        </BehaviorsCore:PropertyChangedTrigger>
+                                                                        <BehaviorsCore:PropertyChangedTrigger Binding="{Binding DataContext, ElementName=PART_ScrollHtmlDescription}">
+                                                                            <Behaviors:Interaction.Behaviors>
+                                                                                <BehaviorsCore:ConditionBehavior>
+                                                                                    <BehaviorsCore:ConditionalExpression>
+                                                                                        <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" RightOperand="1" />
+                                                                                    </BehaviorsCore:ConditionalExpression>
+                                                                                </BehaviorsCore:ConditionBehavior>
+                                                                            </Behaviors:Interaction.Behaviors>
+                                                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                                                        </BehaviorsCore:PropertyChangedTrigger>
+                                                                        <Behaviors:EventTrigger EventName="Unloaded">
+                                                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Stop" />
+                                                                        </Behaviors:EventTrigger>
+                                                                    </Behaviors:Interaction.Triggers>
                                                                     <StackPanel Orientation="Vertical"
                                                                         HorizontalAlignment="Stretch">
                                                                         <HtmlTextView
@@ -2443,7 +2330,7 @@
                                                                                 MaxWidth="550" />
                                                                         </StackPanel>
                                                                     </StackPanel>
-                                                                </ScrollViewerEx>
+                                                                </ScrollViewer>
                                                             </DockPanel>
                                                         </ControlTemplate>
                                                     </Setter.Value>
@@ -2456,6 +2343,9 @@
 
                                 <!--CoverListHorizontal-->
                                 <Grid x:Name="GameListContainer">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform />
+                                    </Grid.RenderTransform>
                                     <Grid.Style>
                                         <Style TargetType="Grid">
                                             <Setter Property="Margin" Value="0,2000,0,-2000" />
@@ -2487,13 +2377,6 @@
                                                                     BeginTime="0:0:5"
                                                                     Duration="0:0:1.5" From="0"
                                                                     To="1" />
-                                                                <ThicknessAnimation
-                                                                    Storyboard.TargetProperty="Margin"
-                                                                    BeginTime="0:0:6"
-                                                                    From="0,0,0,-900"
-                                                                    Duration="0:0:1.5"
-                                                                    AccelerationRatio="0.3"
-                                                                    DecelerationRatio="0.7" />
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </DataTrigger.EnterActions>
@@ -2501,7 +2384,8 @@
 
                                                 <!-- HorizontalMode -->
                                                 <Trigger Property="Tag" Value="HorizontalMode">
-                                                    <Setter Property="Margin" Value="0,2000,0,-2000" />
+                                                    <!-- Keep the viewport at its final size throughout the slide. -->
+                                                    <Setter Property="Margin" Value="0,0,0,-50" />
                                                     <Setter Property="Opacity" Value="0" />
                                                     <Setter Property="Grid.Row" Value="2" />
                                                     <Setter Property="Grid.ColumnSpan" Value="3" />
@@ -2514,10 +2398,10 @@
                                                         <BeginStoryboard
                                                             Name="HorizontalModeStoryboard">
                                                             <Storyboard FillBehavior="HoldEnd">
-                                                                <ThicknessAnimation
-                                                                    Storyboard.TargetProperty="Margin"
-                                                                    From="0,0,0,-400"
-                                                                    To="0,0,0,-50"
+                                                                <DoubleAnimation
+                                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                    From="350"
+                                                                    To="0"
                                                                     Duration="0:0:1"
                                                                     DecelerationRatio="0.5" />
                                                                 <DoubleAnimation
@@ -2536,13 +2420,13 @@
                                                 <Trigger Property="Tag" Value="TileMode">
                                                     <Setter Property="Grid.Row" Value="0" />
                                                     <Setter Property="Grid.RowSpan" Value="3" />
-                                                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                                                    <Setter Property="Grid.ColumnSpan" Value="3" />
                                                     <Setter Property="HorizontalAlignment"
-                                                        Value="Stretch" />
+                                                        Value="Center" />
                                                     <Setter Property="VerticalAlignment"
                                                         Value="Stretch" />
                                                     <Setter Property="Height" Value="900" />
-                                                    <Setter Property="Width" Value="1600" />
+                                                    <Setter Property="Width" Value="1824" />
                                                     <Setter Property="Margin" Value="0,2000,0,-2000" />
                                                     <Setter Property="Opacity" Value="0" />
                                                     <Trigger.EnterActions>
@@ -2550,8 +2434,8 @@
                                                             <Storyboard FillBehavior="HoldEnd">
                                                                 <ThicknessAnimation
                                                                     Storyboard.TargetProperty="Margin"
-                                                                    From="0,-200,0,200"
-                                                                    To="0,0,0,0"
+                                                                    From="0,-150,0,150"
+                                                                    To="0,50,0,-50"
                                                                     BeginTime="0:0:0"
                                                                     Duration="0:0:1"
                                                                     DecelerationRatio="0.5" />
@@ -2607,6 +2491,7 @@
 
                                     <ListBoxEx x:Name="PART_ListGameItemsAlt"
                                         Background="Transparent" BorderThickness="0"
+                                        Height="900" VerticalAlignment="Top"
                                         Margin="-800,0,0,0"
                                         BorderBrush="Transparent"
                                         FocusVisualStyle="{x:Null}"
@@ -2943,6 +2828,7 @@
                                     <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         VerticalAlignment="Center">
 
+
                                         <ButtonEx x:Name="HELP_ButtonConfirm"
                                             InputHint="{Binding ElementName=GAMEPAD_Confirm, Path=Tag}"
 
@@ -3002,15 +2888,29 @@
                                             <Border x:Name="HELP_ButtonDetails" >
                                                 <ButtonEx x:Name="PART_ButtonDetails"
                                                     Style="{DynamicResource ButtonBottomMenu}"
-                                                    Content="{DynamicResource LOCGameDetails}" />
+                                                    Content="{DynamicResource LOCDetailsViewLabel}" />
                                             </Border>
+
+                                            <ButtonEx x:Name="HELP_ButtonConfirmTop"
+                                                InputHint="{Binding ElementName=GAMEPAD_Confirm, Path=Tag}"
+
+                                                Content="{DynamicResource LOCSelect}"
+                                                Command="{Binding ElementName=ThemeOptions_Command, Path=Content.Toggle}"
+                                                CommandParameter="{Binding (FocusManager.FocusedElement), RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                            >
+                                                <ButtonEx.Style>
+                                                    <Style TargetType="ButtonEx" BasedOn="{StaticResource ButtonBottomMenu}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </Style>
+                                                </ButtonEx.Style>
+                                            </ButtonEx>
 
                                             <ButtonEx x:Name="HELP_ButtonShowFilter"
                                                 Style="{DynamicResource ButtonBottomMenu}"
                                                 InputHint="{Binding ElementName=GAMEPAD_Filter, Path=Tag}"
                                                 Command="{Binding Content.TouchTag, ElementName=ThemeOptions_Command}"
                                                 CommandParameter="{Binding ElementName=FILTER_Show}"
-                                                Content="{DynamicResource LOCBackLabel}" />
+                                                Content="{DynamicResource LOCFilters}" />
 
                                             <!--Options-->
                                             <ButtonEx x:Name="PART_ButtonGameOptions"
@@ -3120,11 +3020,23 @@
 
                         <Grid x:Name="FilterGrid" HorizontalAlignment="Left" Margin="50,10,0,10"
                             Background="Transparent">
-                            <Border Background="{DynamicResource OverlayMenu}">
-                                <Border.Effect>
-                                    <DropShadowEffect ShadowDepth="1" Color="White"
-                                        RenderingBias="Quality" BlurRadius="5" />
-                                </Border.Effect>
+                            <Grid.Style>
+                                <Style TargetType="Grid">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Visibility, ElementName=PART_ElemFilters}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Visibility, ElementName=PART_ElemFiltersAdditional}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Visibility, ElementName=PART_ContentFilterItems}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <Border Style="{DynamicResource PopupMenuBorder}" Background="{DynamicResource FilterPopupBackground}">
                                 <Grid Background="Transparent">
                                     <Grid.Style>
                                         <Style TargetType="Grid">
@@ -3139,20 +3051,20 @@
                                         </Style>
                                     </Grid.Style>
                                     <Filters x:Name="PART_ElemFilters"
-                                        Margin="10,-20,0,0"
+                                        Margin="0"
                                         KeyboardNavigation.DirectionalNavigation="Cycle"
                                         KeyboardNavigation.TabNavigation="Cycle"
-                                        Focusable="False" Background="{DynamicResource OverlayMenu}" />
+                                        Focusable="False" Background="Transparent" />
                                     <FiltersAdditional x:Name="PART_ElemFiltersAdditional"
-                                        Margin="10,-20,0,0"
+                                        Margin="0"
                                         KeyboardNavigation.DirectionalNavigation="Cycle"
                                         KeyboardNavigation.TabNavigation="Cycle"
-                                        Focusable="False" Background="{DynamicResource OverlayMenu}" />
+                                        Focusable="False" Background="Transparent" />
                                     <ContentControl x:Name="PART_ContentFilterItems"
-                                        Margin="10,-20,0,0"
+                                        Margin="0"
                                         KeyboardNavigation.DirectionalNavigation="Cycle"
                                         KeyboardNavigation.TabNavigation="Cycle"
-                                        Focusable="False" Background="{DynamicResource OverlayMenu}" />
+                                        Focusable="False" Background="Transparent" />
                                 </Grid>
                             </Border>
                         </Grid>
@@ -3488,7 +3400,7 @@
  -->
 
                         <DataTrigger Binding="{Binding ElementName=TopButtonPanel, Path=IsKeyboardFocusWithin}" Value="True">
-                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirm" />
+                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirmTop" />
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding ElementName=FILTER_Visible, Path=Visibility}" Value="Collapsed">
@@ -3497,17 +3409,41 @@
                             <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonSelectFilter" />
                         </DataTrigger>
 
-                        <DataTrigger Binding="{Binding ElementName=PART_ViewHost, Path=IsKeyboardFocusWithin }" Value="False">
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=PART_ViewHost, Path=IsKeyboardFocusWithin}" Value="False" />
+                                <Condition Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
                             <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_GameButtons" />
                             <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonMenu" />
                             <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonHideFilter" />
                             <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonSelectFilter" />
+                        </MultiDataTrigger>
+
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=PART_ViewHost, Path=IsKeyboardFocusWithin}" Value="False" />
+                                <Condition Binding="{Binding ChildOpened}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_GameButtons" />
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonMenu" />
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonHideFilter" />
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_ButtonSelectFilter" />
+                        </MultiDataTrigger>
+
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=PART_ViewHost, Path=IsKeyboardFocusWithin}" Value="False" />
+                                <Condition Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
                             <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirm" />
                             <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonCancel" />
-                        </DataTrigger>
+                        </MultiDataTrigger>
 
                         <DataTrigger Binding="{Binding ChildOpened}" Value="True">
                             <Setter TargetName="BottomButtonPanel" Property="Background" Value="#DD000000"/>
+                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirm" />
+                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonCancel" />
                         </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

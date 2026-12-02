@@ -233,12 +233,11 @@
                 <ControlTemplate TargetType="{x:Type Filters}">
                     <Border Background="Transparent"
 
-                        Width="{DynamicResource FilterPanelWidth}"
-                        Height="{StaticResource DesignHeight}">
+                        Width="{DynamicResource FilterPanelWidth}">
                         <ItemsControlEx
                             x:Name="PART_ItemsHost"
                             Focusable="False"
-                            Margin="0,40,0,0"
+                            Margin="0,20,0,0"
                             KeyboardNavigation.DirectionalNavigation="Once">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>

@@ -11,9 +11,8 @@
                 <ControlTemplate TargetType="{x:Type FilterStringListSelection}">
                     <!-- Contenu principal du modèle -->
                     <!-- Contenu principal du modèle -->
-                    <DockPanel Background="{DynamicResource OverlayMenu}"
+                    <DockPanel Background="Transparent"
                             MinWidth="{StaticResource FilterPanelWidth}"
-                            Height="{StaticResource DesignHeight}"
                             Margin="0,20,0,20"
                             x:Name="PART_MenuHost">
 

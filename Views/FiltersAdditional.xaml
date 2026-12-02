@@ -8,9 +8,8 @@
                 <!-- Modèle de contrôle pour FiltersAdditional -->
                 <ControlTemplate TargetType="{x:Type FiltersAdditional}">
                     <!-- DockPanel contenant les éléments du contrôle -->
-                    <DockPanel Background="{DynamicResource OverlayMenu}"
+                    <DockPanel Background="Transparent"
                                 MinWidth="{StaticResource FilterPanelWidth}"
-                                Height="{StaticResource DesignHeight}"
                                 Margin="0,20,0,20"
                                 x:Name="PART_MenuHost">
                         <!-- Bouton pour retourner en arrière -->

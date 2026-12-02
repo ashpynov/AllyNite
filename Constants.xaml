@@ -116,6 +116,26 @@
 
     <SolidColorBrush x:Key="OverlayMenu" 
         Color="{DynamicResource ControlBackgroundColor}" Opacity="0.8" />
+    <SolidColorBrush x:Key="FilterPopupBackground" Color="#0C0C0C" Opacity="0.96" />
+    <SolidColorBrush x:Key="ErrorPopupBackground" Color="#0C0C0C" Opacity="0.96" />
+
+    <Style x:Key="PopupMenuBorder" TargetType="Border">
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="MinWidth" Value="400" />
+        <Setter Property="Padding" Value="10,10,8,10" />
+        <Setter Property="Background" Value="{DynamicResource OverlayMenu}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="Window.Loaded">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity" Duration="0:0:0.3" From="0" To="1" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
     
     <Style x:Key="GameTitleHeaderText" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeLarge}" />

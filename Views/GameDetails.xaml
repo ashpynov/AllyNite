@@ -1,10 +1,14 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:pin="clr-namespace:Playnite.Input;assembly=Playnite"
     xmlns:ctrl="clr-namespace:Playnite.FullscreenApp.Controls;assembly=Playnite.FullscreenApp"
     xmlns:Behaviors="clr-namespace:Microsoft.Xaml.Behaviors;assembly=Microsoft.Xaml.Behaviors"
+    xmlns:BehaviorsCore="clr-namespace:Microsoft.Xaml.Behaviors.Core;assembly=Microsoft.Xaml.Behaviors"
+    xmlns:BehaviorsMedia="clr-namespace:Microsoft.Xaml.Behaviors.Media;assembly=Microsoft.Xaml.Behaviors"
+    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
+    xmlns:math="clr-namespace:HexInnovation;assembly=MathConverter"
     mc:Ignorable="d">
 
     <Style TargetType="{x:Type GameDetails}">
@@ -775,16 +779,80 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Grid.Style>
-                                <ScrollViewerEx x:Name="PART_ScrollHtmlDescription"
+                                <ScrollViewer x:Name="PART_ScrollHtmlDescription"
                                     FocusVisualStyle="{x:Null}"
                                     ScrollViewer.VerticalScrollBarVisibility="Hidden">
+                                    <ScrollViewer.Resources>
+                                        <math:MathConverter x:Key="DESCRIPTION_ScrollCondition" />
+                                        <Storyboard x:Key="DESCRIPTION_AutoScroll" RepeatBehavior="Forever">
+                                            <DoubleAnimationUsingKeyFrames
+                                                Storyboard.TargetName="PART_ScrollHtmlDescription"
+                                                Storyboard.TargetProperty="(FrameworkElement.Tag).(TranslateTransform.X)"
+                                                Duration="0:0:35.25">
+                                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="0:0:32.25" Value="1" />
+                                                <LinearDoubleKeyFrame KeyTime="0:0:35.25" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </ScrollViewer.Resources>
+                                    <pbeh:ScrollViewerBehaviours.VerticalOffset>
+                                        <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}" ConverterParameter="x*y">
+                                            <Binding Path="Tag.X" RelativeSource="{RelativeSource Self}" />
+                                            <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource Self}" />
+                                        </MultiBinding>
+                                    </pbeh:ScrollViewerBehaviours.VerticalOffset>
+                                    <ScrollViewer.Tag>
+                                        <!-- X: scroll progress; Y: whether automatic scrolling is active. -->
+                                        <TranslateTransform>
+                                            <TranslateTransform.Y>
+                                                <MultiBinding Converter="{StaticResource DESCRIPTION_ScrollCondition}"
+                                                    ConverterParameter="x &amp;&amp; !y &amp;&amp; z &gt; 0 ? 1 : 0">
+                                                    <Binding Path="IsVisible" ElementName="PART_ScrollHtmlDescription" />
+                                                    <Binding Path="IsKeyboardFocusWithin" ElementName="PART_ScrollHtmlDescription" />
+                                                    <Binding Path="ScrollableHeight" ElementName="PART_ScrollHtmlDescription" />
+                                                </MultiBinding>
+                                            </TranslateTransform.Y>
+                                        </TranslateTransform>
+                                    </ScrollViewer.Tag>
+                                    <Behaviors:Interaction.Triggers>
+                                        <BehaviorsCore:DataTrigger Binding="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" Value="1">
+                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                        </BehaviorsCore:DataTrigger>
+                                        <BehaviorsCore:DataTrigger Binding="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" Value="0">
+                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Pause" />
+                                        </BehaviorsCore:DataTrigger>
+                                        <BehaviorsCore:PropertyChangedTrigger Binding="{Binding ScrollableHeight, ElementName=PART_ScrollHtmlDescription}">
+                                            <Behaviors:Interaction.Behaviors>
+                                                <BehaviorsCore:ConditionBehavior>
+                                                    <BehaviorsCore:ConditionalExpression>
+                                                        <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" RightOperand="1" />
+                                                    </BehaviorsCore:ConditionalExpression>
+                                                </BehaviorsCore:ConditionBehavior>
+                                            </Behaviors:Interaction.Behaviors>
+                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                        </BehaviorsCore:PropertyChangedTrigger>
+                                        <BehaviorsCore:PropertyChangedTrigger Binding="{Binding DataContext, ElementName=PART_ScrollHtmlDescription}">
+                                            <Behaviors:Interaction.Behaviors>
+                                                <BehaviorsCore:ConditionBehavior>
+                                                    <BehaviorsCore:ConditionalExpression>
+                                                        <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Tag.Y, ElementName=PART_ScrollHtmlDescription}" RightOperand="1" />
+                                                    </BehaviorsCore:ConditionalExpression>
+                                                </BehaviorsCore:ConditionBehavior>
+                                            </Behaviors:Interaction.Behaviors>
+                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Play" />
+                                        </BehaviorsCore:PropertyChangedTrigger>
+                                        <Behaviors:EventTrigger EventName="Unloaded">
+                                            <BehaviorsMedia:ControlStoryboardAction Storyboard="{StaticResource DESCRIPTION_AutoScroll}" ControlStoryboardOption="Stop" />
+                                        </Behaviors:EventTrigger>
+                                    </Behaviors:Interaction.Triggers>
                                     <HtmlTextView x:Name="PART_HtmlDescription"
                                         HtmlFontSize="{DynamicResource FontSizeMedium}"
                                         HtmlFontFamily="{DynamicResource FontThemeMain}"
                                         HtmlForeground="{DynamicResource Description}"
                                         LinkForeground="{DynamicResource GlyphColor}"
                                         FocusVisualStyle="{x:Null}" />
-                                </ScrollViewerEx>
+                                </ScrollViewer>
                             </Grid>
                         </Grid>
 
@@ -1162,15 +1230,13 @@
                                     <ContentControl x:Name="BackToGame_Control" />
                                     <StackPanel Orientation="Horizontal"
                                         x:Name="HELP_DetailsButton"
-                                        Visibility="{Binding Path=IsKeyboardFocusWithin, ElementName=PART_ViewHost, Converter={StaticResource BooleanToVisibilityConverter}}"
                                         >
 
                                         <ContentControl Visibility="Collapsed" x:Name="COMMAND_PlayTrailer"
                                             Tag="{Binding NotifyOnTargetUpdated=true}">
                                             <Behaviors:Interaction.Triggers>
                                                 <Behaviors:EventTrigger EventName="TargetUpdated">
-                                                    <Behaviors:InvokeCommandAction
-                                                        Command="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound, Path=Content.VideoMuteCommand}" />
+                                                    <!-- A new game starts playback without toggling the user's mute state. -->
                                                     <Behaviors:InvokeCommandAction
                                                         Command="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound, Path=Content.VideoPlayCommand}" />
                                                 </Behaviors:EventTrigger>
@@ -1226,11 +1292,16 @@
                                     </StackPanel>
                                     <ButtonEx x:Name="HELP_ButtonConfirm"
                                         InputHint="{Binding ElementName=GAMEPAD_Confirm, Path=Tag}"
-                                        Style="{DynamicResource ButtonBottomMenu}"
                                         Content="{DynamicResource LOCSelect}"
                                         Command="{Binding ElementName=ThemeOptions_Command, Path=Content.Toggle}"
                                         CommandParameter="{Binding (FocusManager.FocusedElement), RelativeSource={RelativeSource AncestorType={x:Type Main}}}"
-                                    />
+                                    >
+                                        <ButtonEx.Style>
+                                            <Style TargetType="ButtonEx" BasedOn="{StaticResource ButtonBottomMenu}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </Style>
+                                        </ButtonEx.Style>
+                                    </ButtonEx>
                                     <ButtonEx x:Name="HELP_ButtonBack"
                                         InputHint="{Binding ElementName=GAMEPAD_Cancel, Path=Tag}"
                                         Style="{DynamicResource ButtonBottomMenu}"
@@ -1306,6 +1377,24 @@
                             <TextBlock x:Name="TrailerTrigger"
                                 Text="{Binding Game.Id, NotifyOnTargetUpdated=True}"
                                 Foreground="Transparent">
+                                <Behaviors:Interaction.Triggers>
+                                    <!-- Keep plugin autoplay paused until the trailer's reveal delay expires. -->
+                                    <BehaviorsCore:PropertyChangedTrigger Binding="{Binding Content.SettingsModel.Settings.IsVideoPlaying, ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound}">
+                                        <Behaviors:Interaction.Behaviors>
+                                            <BehaviorsCore:ConditionBehavior>
+                                                <BehaviorsCore:ConditionalExpression>
+                                                    <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Opacity, ElementName=TrailerTrigger}" RightOperand="0" />
+                                                    <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Visibility, ElementName=PART_ElemGameDetails}" RightOperand="Visible" />
+                                                    <BehaviorsCore:ComparisonCondition LeftOperand="{Binding Content.SettingsModel.Settings.IsVideoPlaying, ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound}" RightOperand="True" />
+                                                </BehaviorsCore:ConditionalExpression>
+                                            </BehaviorsCore:ConditionBehavior>
+                                        </Behaviors:Interaction.Behaviors>
+                                        <Behaviors:InvokeCommandAction Command="{Binding Content.VideoPauseCommand, ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound}" />
+                                    </BehaviorsCore:PropertyChangedTrigger>
+                                    <BehaviorsCore:DataTrigger Binding="{Binding Opacity, ElementName=TrailerTrigger}" Value="1">
+                                        <Behaviors:InvokeCommandAction Command="{Binding Content.VideoPlayCommand, ElementName=ExtraMetadataLoader_VideoLoaderControl_NoControls_Sound}" />
+                                    </BehaviorsCore:DataTrigger>
+                                </Behaviors:Interaction.Triggers>
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock"
                                         BasedOn="{StaticResource ThemeTextBlockBaseStyle}">
@@ -1329,7 +1418,7 @@
                                                         <Storyboard>
                                                             <DoubleAnimation
                                                                 Storyboard.TargetProperty="Opacity"
-                                                                BeginTime="0:0:0" Duration="0:0:0"
+                                                                BeginTime="0:0:2" Duration="0:0:0"
                                                                 To="1" />
                                                         </Storyboard>
                                                     </BeginStoryboard>
@@ -1875,6 +1964,18 @@
                     <!-- Visibilité des elements quand trailer joue-->
 
                     <ControlTemplate.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=PART_ViewHost, Path=IsKeyboardFocusWithin}" Value="False" />
+                                <Condition Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_DetailsButton" />
+                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirm" />
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding DataContext.ChildOpened, RelativeSource={RelativeSource AncestorType={x:Type Main}}}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="HELP_DetailsButton" />
+                            <Setter Property="Visibility" Value="Visible" TargetName="HELP_ButtonConfirm" />
+                        </DataTrigger>
 
                         <DataTrigger Binding="{Binding ElementName=TrailerZoom, Path=IsChecked}"
                             Value="True">

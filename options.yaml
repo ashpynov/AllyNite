@@ -9,6 +9,11 @@ Variables:
         Type: Boolean
         Default: true
         Style: SettingsSectionInternalOption
+    FullscreenFilter:
+        Title: Fullscreen filter
+        Type: Visibility
+        Default: Visible
+        Style: SettingsSectionInternalOption
     ShowHelpMenu:
         Title: Help
         LocKey: LOCMenuHelpTitle
